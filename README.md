@@ -1,28 +1,62 @@
 # Credit Risk Take-Home
 
-This repository contains the Section 1 portfolio findings, the SQLite queries behind every chart and table, a data-quality audit, and the Section 2 modelling notebooks.
+This repository contains the completed credit-risk take-home assessment: Section 1 portfolio findings and supporting SQL, plus Section 2 classification and expected-loss modelling notebooks with temporal validation, inference functions, diagnostics, recorded results, and documented limitations.
 
 ## Repository structure
 
 ```text
-Findings.docx                         Section 1 write-up with original graphs
-data/YHP_credit_assessment_DS.sqlite  Working copy of the source database
-sql/finding_1_portfolio_growth_and_loss.sql
-sql/finding_2_segment_frequency_and_severity.sql
-sql/finding_3_loss_concentration.sql
-sql/data_quality.sql
-scripts/update_findings_minimal.py    Applies text/table corrections without replacing graphs
-modelling/                            Section 2 notebooks (work in progress)
-og_info/                              Original brief and original database
+Findings.docx                          Section 1 write-up with charts
+README.md                              Setup, assumptions, and reproduction instructions
+requirements.txt                      Section 2 Python dependencies
+csv/                                  Working analytical exports
+sql/                                  Canonical findings, data-quality, and exploratory SQL
+modelling/is_loss.ipynb                Probability-of-loss modelling
+modelling/loss_regression.ipynb        Two-stage expected-dollar-loss modelling
+modelling/MODEL_LIMITATIONS.md         Consolidated modelling limitations
+modelling/results/                     Recorded metrics, CV folds, and feature importance
+data/YHP_credit_assessment_DS.sqlite   Local source database (ignored by Git)
 ```
 
-The three `finding_*.sql` files are the canonical source for the figures: one script per finding. Each returns one tidy result table containing both measures used by that finding's original graph pair and narrative.
+The three `sql/finding_*.sql` files are the canonical sources for the Section 1 figures: one script per finding. Each returns one tidy result table containing the measures used by that finding's graphs and narrative.
 
 ## Requirements
 
-- SQLite 3.25 or newer (window functions are used in Finding 3).
-- No Python environment is required to reproduce the Section 1 SQL results.
-- A SQLite browser can be used instead of the command line.
+- SQLite 3.25 or newer; Finding 3 uses window functions.
+- Python 3.10 or newer for Section 2.
+- A SQLite browser can be used instead of the command line for Section 1.
+- No Python environment is required to reproduce only the Section 1 SQL results.
+
+Create and activate a virtual environment from the repository root:
+
+```bash
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Source data
+
+The supplied assessment database is intentionally excluded from Git. Place it at this path before running either the SQL or notebooks:
+
+```text
+data/YHP_credit_assessment_DS.sqlite
+```
+
+The original assignment brief and working archive are also excluded to avoid redistributing assessment material unnecessarily.
 
 ## Reproduce Section 1
 
@@ -58,27 +92,53 @@ The original embedded graphs are preserved. The raw-data calculation for 2025 is
 - `flagged loss rate` is the mean of binary `is_loss`.
 - `average recorded loss per funded loan` averages `loss_amount` across all funded loans, treating the four NULL amounts as zero.
 - `net recorded loss` retains negative amounts, which may be recoveries or accounting adjustments.
-- Finding 3 is a **gross positive loss** view: NULL and negative amounts are floored at zero before ranking loans.
+- Finding 3 is a gross-positive-loss view: NULL and negative amounts are floored at zero before ranking loans.
 - `loans per active month` divides annual funded-loan count by distinct months present. It does not annualise partial years.
 - Results describe associations in the supplied snapshot; they do not establish causality. Vintages may have unequal performance-observation windows.
 - `feat_041` is anonymised. Segment D has only 40 loans and is shown for completeness but excluded from the main comparison.
 
 ## Data-quality handling
 
-Run `sql/data_quality.sql` for the presentation-ready audit table. Keys and joins are complete; dates and loss flags are valid; four `loss_amount` values are missing; 197 amounts are negative; and the loss flag and dollar amount disagree in 153 cases. In the feature table, 41 of 99 predictor columns contain NULLs (21,963 missing cells), with `feat_008` missing in 4,563 rows.
+Run `sql/data_quality.sql` for the presentation-ready audit table. Keys and joins are complete; dates and loss flags are valid; four `loss_amount` values are missing; 197 amounts are negative; and the loss flag and dollar amount disagree in 153 cases. In the feature table, 41 of 99 predictor columns contain NULLs, with 21,963 missing cells and `feat_008` missing in 4,563 rows.
 
 These issues are not silently corrected in the source. Each analytical script documents its limited treatment, and the write-up reports frequency (`is_loss`) separately from dollar loss (`loss_amount`).
 
 ## dbt decision
 
-dbt is optional in the brief. It is not made a runtime dependency here because the source is a local SQLite file and Section 1 is reproducible with four transparent SQL scripts. In production, the queries should become staged dbt models with source tests for uniqueness, non-null keys, accepted `is_loss` values, relationships, and observation-window controls.
+dbt is optional in the brief. It is not made a runtime dependency because the source is a local SQLite file and Section 1 is reproducible with four transparent SQL scripts. In production, the queries should become staged dbt models with source tests for uniqueness, non-null keys, accepted `is_loss` values, relationships, and observation-window controls.
+
+## Reproduce Section 2
+
+Start Jupyter from the repository root so the notebooks resolve the database path correctly:
+
+```bash
+jupyter lab
+```
+
+Open and run all cells in either notebook; they are independent:
+
+- `modelling/is_loss.ipynb` compares logistic regression, random forest, and histogram gradient boosting for `is_loss`. It records expanding-window CV, chronological holdout metrics, calibration, threshold performance, vintage results, feature importance, and the `predict_loss_probability(loan_id)` inference function.
+- `modelling/loss_regression.ipynb` implements a two-stage hurdle formulation: positive-loss probability multiplied by conditional severity. It compares Ridge, random forest, and histogram gradient boosting severity models and records CV/test R², MAE, RMSE, tail and portfolio diagnostics, feature importance, and the `predict_dollar_loss(loan_id)` inference function.
+
+Both notebooks retain the original SQLite import section and write reproducible CSV outputs to `modelling/results/`. Their final executed outputs are embedded in the committed notebooks.
+
+## Modelling validation and limitations
+
+- The latest 20% of dated loans is retained as a chronological holdout.
+- Hyperparameters and winning algorithms are selected using expanding-window cross-validation rather than holdout results.
+- Classification uses balanced class weights and reports AP, ROC-AUC, Brier score, accuracy, balanced accuracy, recall, precision, and F1.
+- Dollar loss uses a two-stage occurrence/severity model and reports expected-loss and conditional-severity diagnostics.
+- The raw source is not overwritten. Missing, negative, and binary/dollar-conflicting targets are explicitly reported and treated only in documented modelling views.
+- `modelling/MODEL_LIMITATIONS.md` records target inconsistency, censoring and maturity risk, temporal drift, anonymized feature-lineage constraints, weak severity signal, and portfolio underprediction.
+
+The inference functions operate after the corresponding notebook has trained its selected model in memory. Persisted production model artifacts are outside this assessment's scope.
 
 ## Current scope
 
-Section 1 is self-contained and reproducible. Earlier exploratory queries are retained under `sql/exploratory/` but are not part of the canonical run path. The notebooks under `modelling/` belong to Section 2 and still need an environment file, methodology/results note, saved model artefacts, and inference entry point before the full take-home is submitted.
+Section 1 and Section 2 are complete and reproducible once the supplied SQLite database is placed under `data/`. Earlier exploratory queries are retained under `sql/exploratory/` but are not part of the canonical run path.
 
 The `csv/` folder contains working exports retained for analysis provenance; assessors should use the canonical SQL files or regenerate fresh result CSVs with the commands above.
 
 ## Submission packaging
 
-The assessment asks for a single repository **or** zip. This folder is a complete repository-shaped submission, but it has not yet been initialised as a Git repository. Before submitting, either zip the folder (excluding `archive/`) or initialise Git, review the files, and commit them. A public GitHub repository is not required unless the employer specifically requests a link.
+The assessment asks for a single repository or zip. This repository is initialized on `main`; the database, original brief, archive, temporary Word files, notebook checkpoints, virtual environments, and caches are excluded through `.gitignore`. A public GitHub repository is not required unless the employer specifically requests a link.
