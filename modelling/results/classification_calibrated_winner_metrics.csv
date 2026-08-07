@@ -1,0 +1,11 @@
+,calibrated winner
+selected_threshold,0.20500000000000002
+threshold_selection_rule,maximum validation recall subject to precision >= 30%
+test_average_precision,0.30448551249214767
+test_roc_auc,0.5946487586328876
+test_brier_score,0.17833068371964722
+test_accuracy,0.582
+test_balanced_accuracy,0.5701988332110095
+test_recall,0.5479744136460555
+test_precision,0.2917139614074915
+test_f1,0.38074074074074077

@@ -1,0 +1,5 @@
+comparison_group,period,loan_count,loss_count,loss_rate_pct,average_loss_per_loan
+IND_019,2018-2022,210,47,22.38,10312.44
+Portfolio,2018-2022,4363,746,17.1,5716.54
+IND_019,2023-2025,201,82,40.8,23418.62
+Portfolio,2023-2025,5637,1373,24.36,7732.69

@@ -1,0 +1,5 @@
+display_order,data_quality_issue,affected_loans
+1,Missing loss_amount,4
+2,Non-loss loan with positive loss_amount,133
+3,Loss loan with zero or negative loss_amount,20
+4,Negative loss_amount,197

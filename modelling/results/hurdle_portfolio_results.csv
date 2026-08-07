@@ -1,0 +1,2 @@
+selected_model,selection_metric,actual_total_loss_usd,predicted_total_loss_usd,total_loss_error_pct
+Random forest severity,mean rolling-CV expected-loss R2,17900071.34,7854355.515295329,-56.12109378724226

@@ -1,0 +1,11 @@
+area,limitation,evidence_or_impact,recommended_action
+Target quality,Binary and dollar outcomes conflict,"133 positive amounts with is_loss=0; 20 non-positive amounts with is_loss=1",Agree default and recovery definitions
+Target quality,Missing and negative dollar targets,"4 missing; 197 negative",Define missing-outcome and recovery treatment
+Temporal validity,Recent vintages may be immature,No term maturity observation-date or performance-window field,Create fixed mature outcome windows
+Temporal validity,Model performance drifts,Rolling folds and 2024-2025 holdout differ,Monitor and recalibrate by vintage
+Classification,Accuracy is majority dominated,Always-non-loss prediction has zero recall,Use AP balanced accuracy recall precision F1 and cost metrics
+Classification,Ranking signal is modest,ROC-AUC and AP remain limited,Improve data lineage and application-time predictors
+Regression,Loan-level severity signal is weak,CV and test R2 remain near zero,Add exposure recovery and affordability predictors
+Regression,Loss distribution is zero-inflated and heavy-tailed,MAE hides severe-loss and aggregate bias,Review RMSE tail MAE and total-loss error
+Features,Leakage cannot be fully audited,All predictors are anonymized,Verify application-time feature timestamps
+Deployment,Feature importance is not causal,Permutation importance measures predictive association only,Do not use importance as causal evidence

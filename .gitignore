@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+target/
+logs/
+dbt_packages/
+*.tmp
+~$*.docx
+archive/
+og_info/
+data/
+scripts/

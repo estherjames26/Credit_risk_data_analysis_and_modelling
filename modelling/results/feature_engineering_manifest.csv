@@ -1,0 +1,112 @@
+feature,feature_origin,description
+feat_001,original,Original anonymized predictor
+feat_002,original,Original anonymized predictor
+feat_003,original,Original anonymized predictor
+feat_004,original,Original anonymized predictor
+feat_005_std,original,Original anonymized predictor
+feat_006,original,Original anonymized predictor
+feat_007_min,original,Original anonymized predictor
+feat_008,original,Original anonymized predictor
+feat_009_min,original,Original anonymized predictor
+feat_010,original,Original anonymized predictor
+feat_011,original,Original anonymized predictor
+feat_012_trend,original,Original anonymized predictor
+feat_013_mean,original,Original anonymized predictor
+feat_005_cv,original,Original anonymized predictor
+feat_014_min,original,Original anonymized predictor
+feat_015,original,Original anonymized predictor
+feat_016,original,Original anonymized predictor
+feat_017_sum,original,Original anonymized predictor
+feat_018,original,Original anonymized predictor
+feat_019_max,original,Original anonymized predictor
+feat_020_sum,original,Original anonymized predictor
+feat_021_mean,original,Original anonymized predictor
+feat_022_sum,original,Original anonymized predictor
+feat_023_min,original,Original anonymized predictor
+feat_024_sum,original,Original anonymized predictor
+feat_025_mean,original,Original anonymized predictor
+feat_026_min,original,Original anonymized predictor
+feat_027_mean,original,Original anonymized predictor
+feat_028_min,original,Original anonymized predictor
+feat_029_min,original,Original anonymized predictor
+feat_021_trend,original,Original anonymized predictor
+feat_030_max,original,Original anonymized predictor
+feat_031_min,original,Original anonymized predictor
+feat_032_sum,original,Original anonymized predictor
+feat_033_max,original,Original anonymized predictor
+feat_034_mean,original,Original anonymized predictor
+feat_035_sum,original,Original anonymized predictor
+feat_036_sum,original,Original anonymized predictor
+feat_037_max,original,Original anonymized predictor
+feat_038_mean,original,Original anonymized predictor
+feat_039_max,original,Original anonymized predictor
+feat_040_sum,original,Original anonymized predictor
+feat_041,original,Original anonymized predictor
+feat_042_max,original,Original anonymized predictor
+feat_014_max,original,Original anonymized predictor
+feat_043_mean,original,Original anonymized predictor
+feat_044_min,original,Original anonymized predictor
+feat_045_sum,original,Original anonymized predictor
+feat_046_sum,original,Original anonymized predictor
+feat_047_mean,original,Original anonymized predictor
+feat_048_min,original,Original anonymized predictor
+feat_049_mean,original,Original anonymized predictor
+feat_050_min,original,Original anonymized predictor
+feat_051_sum,original,Original anonymized predictor
+feat_052_min,original,Original anonymized predictor
+feat_053_min,original,Original anonymized predictor
+feat_009_sum,original,Original anonymized predictor
+feat_054_min,original,Original anonymized predictor
+feat_055_min,original,Original anonymized predictor
+feat_056_mean,original,Original anonymized predictor
+feat_038_sum,original,Original anonymized predictor
+feat_057_sum,original,Original anonymized predictor
+feat_058_min,original,Original anonymized predictor
+feat_059_max,original,Original anonymized predictor
+feat_060,original,Original anonymized predictor
+feat_061_max,original,Original anonymized predictor
+feat_062_min,original,Original anonymized predictor
+feat_063_cv,original,Original anonymized predictor
+feat_014_mean,original,Original anonymized predictor
+feat_064_max,original,Original anonymized predictor
+feat_021_std,original,Original anonymized predictor
+feat_065_mean,original,Original anonymized predictor
+feat_066_min,original,Original anonymized predictor
+feat_067_min,original,Original anonymized predictor
+feat_068_min,original,Original anonymized predictor
+feat_069_mean,original,Original anonymized predictor
+feat_070_min,original,Original anonymized predictor
+feat_071_min,original,Original anonymized predictor
+feat_072_min,original,Original anonymized predictor
+feat_073_mean,original,Original anonymized predictor
+feat_074_max,original,Original anonymized predictor
+feat_075_trend,original,Original anonymized predictor
+feat_076_max,original,Original anonymized predictor
+feat_077_max,original,Original anonymized predictor
+feat_078_max,original,Original anonymized predictor
+feat_079_mean,original,Original anonymized predictor
+feat_057_min,original,Original anonymized predictor
+feat_080_mean,original,Original anonymized predictor
+feat_081_max,original,Original anonymized predictor
+feat_082_min,original,Original anonymized predictor
+feat_083_min,original,Original anonymized predictor
+feat_084,original,Original anonymized predictor
+feat_085_max,original,Original anonymized predictor
+feat_005_trend,original,Original anonymized predictor
+feat_022_min,original,Original anonymized predictor
+feat_086_sum,original,Original anonymized predictor
+feat_087_mean,original,Original anonymized predictor
+feat_088_mean,original,Original anonymized predictor
+feat_055_sum,original,Original anonymized predictor
+eng_application_year,engineered,Application-time calendar or missingness summary
+eng_application_quarter,engineered,Application-time calendar or missingness summary
+eng_application_month_sin,engineered,Application-time calendar or missingness summary
+eng_application_month_cos,engineered,Application-time calendar or missingness summary
+eng_missing_count,engineered,Application-time calendar or missingness summary
+eng_missing_rate,engineered,Application-time calendar or missingness summary
+eng_categorical_missing_count,engineered,Application-time calendar or missingness summary
+eng_min_missing_count,engineered,Application-time calendar or missingness summary
+eng_max_missing_count,engineered,Application-time calendar or missingness summary
+eng_mean_missing_count,engineered,Application-time calendar or missingness summary
+eng_std_missing_count,engineered,Application-time calendar or missingness summary
+eng_trend_missing_count,engineered,Application-time calendar or missingness summary

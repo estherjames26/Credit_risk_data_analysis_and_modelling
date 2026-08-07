@@ -1,0 +1,5 @@
+segment,loan_count,loss_count,share_of_loans_pct,loss_rate_pct,average_loss_per_loan,average_loss_when_flagged,total_loss,share_of_total_loss_pct
+B,3165,616,31.65,19.46,7832.14,39371.23,24788738.75,36.17
+A,5307,1197,53.07,22.56,6855.34,29936.96,36381274.14,53.09
+C,1488,299,14.88,20.09,4910.67,22701.29,7307071.13,10.66
+D,40,7,0.4,17.5,1333.94,7622.52,53357.65,0.08
